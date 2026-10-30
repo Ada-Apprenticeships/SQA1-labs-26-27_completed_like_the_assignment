@@ -20,7 +20,9 @@ The bookings feature was meant to meet these requirements. Inspection compares w
 
 ## 1. Create a defect report template
 
-Good defect reports are consistent. Create the file `.github/ISSUE_TEMPLATE/defect.md`:
+Good defect reports are consistent. To see what a strong report looks like next to a weak one, open the [defect report exemplar](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/defect-report-exemplar.html).
+
+Create the file `.github/ISSUE_TEMPLATE/defect.md`:
 
 ```markdown
 ---
