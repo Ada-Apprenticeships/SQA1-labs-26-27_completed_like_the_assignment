@@ -126,7 +126,9 @@ You can also create issues from the terminal: `gh issue create`.
 
 ## 5. Your turn
 
-Find and report **at least four more** defects using the checklist. Between them, try to cover:
+Find and report **at least four more** defects using the checklist. Report each one as a new issue in the same way: **Issues → New issue → Defect report**. You only ever need the one `defect.md` template; it is reused for every issue.
+
+Between them, try to cover:
 
 - one missing or incomplete requirement;
 - one input that can crash the app (a 500 error);
