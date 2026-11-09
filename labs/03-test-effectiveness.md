@@ -149,11 +149,19 @@ def test_party_size_of_one_is_allowed():
     assert booking_error(10, [], 1) is None
 ```
 
-Run `uv run mutmut run` again and check that mutant is now killed.
+mutmut saves its results in the `mutants/` folder and only retests a mutant when the app code changes, not when your tests do. So delete the folder before each new run:
+
+```bash
+rm -rf mutants
+uv run mutmut run
+uv run mutmut results
+```
+
+Mutant 1 is no longer listed: your new test killed it.
 
 ## 6. Your turn
 
-Add tests until **every mutant is killed**. Use `mutmut results` and `mutmut show` to see what each survivor changed, then ask what test would notice. Hints:
+Add tests until **every mutant is killed**. Use `mutmut results` and `mutmut show` to see what each survivor changed, then ask what test would notice. Remember `rm -rf mutants` before each `uv run mutmut run`. Hints:
 
 - test both sides of every boundary (zero and one; the maximum and one above; exactly full and one over);
 - check the **exact** error message, not just `is not None`;
