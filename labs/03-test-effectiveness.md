@@ -52,9 +52,13 @@ def booking_error(capacity, party_sizes, party_size, max_party=MAX_PARTY):
 Now use it in `app/bookings.py`:
 
 1. Add `from .booking_rules import booking_error` to the imports, and delete the line `MAX_PARTY = 4`.
-2. In `book()`, replace everything from `party_size = int(...)` down to the end of the capacity check (the `return redirect(...)` straight after "not enough places left") with:
+2. Replace the **whole** `book()` function, from `@bp.route(...)` down to its final `return`, with this version:
 
 ```python
+@bp.route("/events/<int:event_id>/book", methods=["POST"])
+@login_required
+def book(event_id):
+    event = db.get_or_404(Event, event_id)
     party_size = request.form.get("party_size", type=int)
     note = request.form.get("note", "")
 
@@ -66,9 +70,17 @@ Now use it in `app/bookings.py`:
     if error:
         flash(error)
         return redirect(url_for("events.view", event_id=event_id))
+
+    # Any checks you added for R3 or R4 in Lab 2 go here
+
+    booking = Booking(event=event, user=g.user, party_size=party_size, note=note)
+    db.session.add(booking)
+    db.session.commit()
+    flash("Booked! See you there.")
+    return redirect(url_for("bookings.mine"))
 ```
 
-Any checks you added for R3 or R4 in Lab 2 should come after this block, before `booking = Booking(...)`. Leave them where they are.
+If you added checks for R3 or R4 in Lab 2, copy them from your old version into the marked place before you delete it.
 
 `type=int` returns `None` instead of crashing when the input is not a number, and `booking_error` now rejects zero and negative party sizes. Run `uv run pytest` to check nothing broke.
 
