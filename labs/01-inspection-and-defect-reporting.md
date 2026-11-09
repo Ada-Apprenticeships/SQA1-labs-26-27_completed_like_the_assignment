@@ -137,7 +137,7 @@ Between them, try to cover:
 - one problem with who is allowed to do what;
 - one inconsistency between two parts of the feature.
 
-There are more than four to find.
+There are more than four to find. Stuck? Try the [Lab 1 hint sheet](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/sqa1-lab1-hints.html), one hint at a time.
 
 ## 6. Prioritise
 
