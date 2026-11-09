@@ -44,7 +44,18 @@ def test_bookings_filter_is_not_vulnerable_to_sql_injection(client, alice, bob, 
     assert b"Pytest Workshop" not in response.data
 ```
 
-Run `uv run pytest tests/test_booking_security.py`. It **fails**: carol can see bob's booking. The injected `OR 1=1` overrides the check on `user_id`, so the vulnerability is confirmed and it leaks other people's data. Commit the failing test.
+Run `uv run pytest tests/test_booking_security.py`. It **fails**: carol can see bob's booking. The injected `OR 1=1` overrides the check on `user_id`, so the vulnerability is confirmed and it leaks other people's data.
+
+The test describes the **secure** behaviour, so it fails now and will pass once the code is fixed. That is the same test-first pattern as Lab 2.
+
+Commit the failing test on its own, before you change any app code, so your history shows the vulnerability was proved before it was fixed:
+
+```bash
+git add tests/test_booking_security.py
+git commit -m "Add failing test for SQL injection in bookings filter (#N)"
+```
+
+Replace `N` with the number of the issue for this defect. If you did not log one in Lab 1, create it now (**Issues → New issue → Defect report**), with severity **High** and the ISO/IEC 25010 characteristic **Security**, then use its number.
 
 ## 3. Fix it
 
@@ -59,7 +70,12 @@ Never build SQL from user input. Use the ORM, which sends values separately from
     ).all()
 ```
 
-`autoescape=True` stops `%` and `_` in the filter acting as wildcards. Remove `from sqlalchemy import text`, which is no longer used. Run the tests and Bandit again: both should now be clean. Commit.
+`autoescape=True` stops `%` and `_` in the filter acting as wildcards. Remove `from sqlalchemy import text`, which is no longer used. Run the tests and Bandit again: both should now be clean. Commit the fix, using the same issue number:
+
+```bash
+git add app/bookings.py
+git commit -m "Use the ORM for the bookings filter (fixes #N)"
+```
 
 ## 4. Prove and fix broken authorisation
 
