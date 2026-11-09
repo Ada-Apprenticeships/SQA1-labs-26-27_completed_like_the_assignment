@@ -59,18 +59,30 @@ Replace `N` with the number of the issue for this defect. If you did not log one
 
 ## 3. Fix it
 
-Never build SQL from user input. Use the ORM, which sends values separately from the query. Replace the body of `mine()` up to the `return` with:
+Never build SQL from user input. Use the ORM, which sends values separately from the query.
+
+In `app/bookings.py`:
+
+1. Replace the **whole** `mine()` function, from `@bp.route("/bookings")` down to its `return`, with this version:
 
 ```python
+@bp.route("/bookings")
+@login_required
+def mine():
     q = request.args.get("q", "")
     bookings = db.session.scalars(
         db.select(Booking).join(Event)
         .where(Booking.user_id == g.user.id)
         .where(Event.title.contains(q, autoescape=True))
     ).all()
+    return render_template("my_bookings.html", bookings=bookings, q=q)
 ```
 
-`autoescape=True` stops `%` and `_` in the filter acting as wildcards. Remove `from sqlalchemy import text`, which is no longer used. Run the tests and Bandit again: both should now be clean. Commit the fix, using the same issue number:
+2. Delete the line `from sqlalchemy import text` near the top. Nothing uses it now.
+
+The old version pasted `q` into the SQL text. This one passes it to the database as a value, so whatever the user types is only ever treated as text to search for, never as part of the query. `autoescape=True` stops `%` and `_` in the filter acting as wildcards.
+
+Run the tests and Bandit again: both should now be clean. Commit the fix, using the same issue number:
 
 ```bash
 git add app/bookings.py
