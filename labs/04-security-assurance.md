@@ -91,7 +91,9 @@ git commit -m "Use the ORM for the bookings filter (fixes #N)"
 
 ## 4. Prove and fix broken authorisation
 
-Add this test to `tests/test_booking_security.py`:
+Requirement R5 says users can cancel **their own** bookings only, but `cancel()` deletes whichever booking id it is given.
+
+**Prove it.** Add this test to the end of `tests/test_booking_security.py`. Bob makes a booking, the test looks up its id, then carol tries to cancel it. The test expects a **403 Forbidden** response, and bob's booking still to be there:
 
 ```python
 def test_user_cannot_cancel_someone_elses_booking(client, alice, bob, event):
@@ -107,15 +109,46 @@ def test_user_cannot_cancel_someone_elses_booking(client, alice, bob, event):
     assert Booking.query.count() == 1
 ```
 
-It fails: carol can cancel bob's booking just by knowing its number. This kind of flaw is called an **insecure direct object reference**. Commit the failing test, then fix `cancel()` by checking ownership straight after loading the booking:
+Run `uv run pytest tests/test_booking_security.py`. The new test **fails**: carol can cancel bob's booking just by knowing its number. This kind of flaw is called an **insecure direct object reference**.
+
+Commit the failing test on its own, as before:
+
+```bash
+git add tests/test_booking_security.py
+git commit -m "Add failing test for cancelling another user's booking (#N)"
+```
+
+Replace `N` with the number of the issue for this defect. You may not have logged one in Lab 1, because it is hard to see from the browser: if not, create it now, with severity **High**, characteristic **Security** and requirement **R5**.
+
+**Fix it.** In `app/bookings.py`:
+
+1. Add `abort` to the Flask import at the top, so it reads:
 
 ```python
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
+```
+
+2. Replace the **whole** `cancel()` function, from `@bp.route("/bookings/<int:booking_id>/cancel", ...)` down to its `return`, with this version. The only change is the two lines that check who owns the booking:
+
+```python
+@bp.route("/bookings/<int:booking_id>/cancel", methods=["POST"])
+@login_required
+def cancel(booking_id):
     booking = db.get_or_404(Booking, booking_id)
     if booking.user_id != g.user.id:
         abort(403)
+    db.session.delete(booking)
+    db.session.commit()
+    flash("Booking cancelled.")
+    return redirect(url_for("bookings.mine"))
 ```
 
-Add `abort` to the `from flask import ...` line. Run the tests and commit the fix.
+Run `uv run pytest`: every test should now pass. Commit the fix:
+
+```bash
+git add app/bookings.py
+git commit -m "Only let users cancel their own bookings (fixes #N)"
+```
 
 Notice that **Bandit did not report this flaw**. Scanners find patterns in code; they cannot know your authorisation rules.
 
