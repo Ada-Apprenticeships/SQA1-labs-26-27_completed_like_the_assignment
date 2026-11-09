@@ -188,7 +188,19 @@ uv sync
 uv run pip-audit
 ```
 
-pip-audit should now report no known vulnerabilities. Commit `pyproject.toml`, `uv.lock` and `requirements.txt`.
+pip-audit should now report **No known vulnerabilities found**. If it still lists urllib3, check you ran `uv sync` after the upgrade.
+
+Then commit the dependency changes:
+
+1. Run `git status`. You should see changes to `pyproject.toml` (urllib3 removed, Bandit and pip-audit added), `uv.lock` (the locked versions) and `requirements.txt`. Your test and app changes should already be committed from sections 2 to 4.
+2. Commit the three files together, so the change to the dependencies is one step in your history:
+
+```bash
+git add pyproject.toml uv.lock requirements.txt
+git commit -m "Remove unused urllib3 and upgrade the transitive copy; add security tools"
+```
+
+If you logged an issue for the vulnerable dependency, add `(fixes #N)` to the message.
 
 ## 6. Your turn
 
@@ -197,6 +209,8 @@ There is a **cross-site scripting (XSS)** flaw in this feature that Bandit canno
 1. write a test that books with a note containing `<script>alert(1)</script>` and checks that the organiser's view of the event page does **not** contain it unescaped;
 2. watch it fail, then fix the template;
 3. open a pull request for all your security work and merge it.
+
+Stuck, or short of time? The [Lab 4 hints and tips](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/sqa1-lab4-hints.html) take you through it one hint at a time.
 
 ## Checkpoint
 
