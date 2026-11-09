@@ -167,7 +167,28 @@ Add tests until **every mutant is killed**. Use `mutmut results` and `mutmut sho
 - check the **exact** error message, not just `is not None`;
 - test `max_party` with a value other than the default.
 
-Then commit your work, open a pull request and merge it. Add the `mutants/` folder to `.gitignore` first: it is generated output.
+When there are no survivors, commit your work and merge it:
+
+1. Run `uv run pytest` to check every test passes.
+2. Add the `mutants/` folder to `.gitignore`. It is generated output, so it should not be committed:
+
+   ```bash
+   echo "mutants/" >> .gitignore
+   ```
+
+3. Run `git status`. You should see changes to `.gitignore`, `pyproject.toml`, `uv.lock` and `app/bookings.py`, and the new files `app/booking_rules.py` and `tests/test_booking_rules.py`. If `mutants/` is listed, check step 2.
+4. Commit in two steps, so your history shows the refactoring separately from the tests:
+
+   ```bash
+   git add app/booking_rules.py app/bookings.py
+   git commit -m "Extract booking rules into plain functions"
+   git add .gitignore pyproject.toml uv.lock tests/test_booking_rules.py
+   git commit -m "Add mutation testing and tests that kill every mutant"
+   ```
+
+5. Push the branch: `git push -u origin test/effectiveness`
+6. Open a pull request from `test/effectiveness` to `main` (GitHub shows a prompt after you push, or run `gh pr create`). In the description, say what you changed and give your mutation score before and after, for example "6 of 16 mutants killed before, 16 of 16 after". There is no issue to close this time.
+7. Merge the pull request, then update your local copy: `git switch main && git pull`
 
 ## Checkpoint
 
