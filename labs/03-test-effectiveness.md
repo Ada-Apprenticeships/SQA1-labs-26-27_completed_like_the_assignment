@@ -161,7 +161,7 @@ Mutant 1 is no longer listed: your new test killed it.
 
 ## 6. Your turn
 
-Add tests until **every mutant is killed**. Use `mutmut results` and `mutmut show` to see what each survivor changed, then ask what test would notice. Remember `rm -rf mutants` before each `uv run mutmut run`. Hints:
+Add tests until **every mutant is killed**. Use `mutmut results` and `mutmut show` to see what each survivor changed, then ask what test would notice. Remember `rm -rf mutants` before each `uv run mutmut run`. Stuck? Try the [Lab 3 hint sheet](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/sqa1-lab3-hints.html), one hint at a time. Hints:
 
 - test both sides of every boundary (zero and one; the maximum and one above; exactly full and one over);
 - check the **exact** error message, not just `is not None`;
