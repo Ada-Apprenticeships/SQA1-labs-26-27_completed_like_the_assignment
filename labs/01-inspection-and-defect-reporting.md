@@ -20,6 +20,8 @@ The bookings feature was meant to meet these requirements. Inspection compares w
 
 ## 1. Create a defect report template
 
+First, check your repository on GitHub has an **Issues** tab next to **Code**. If not, go to **Settings → General → Features** and tick **Issues**. Do the same in your Assignment 1 repository.
+
 Good defect reports are consistent. To see what a strong report looks like next to a weak one, open the [defect report exemplar](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/defect-report-exemplar.html).
 
 Create the file `.github/ISSUE_TEMPLATE/defect.md`:
