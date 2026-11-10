@@ -82,7 +82,7 @@ The workflow runs again on `main` after the merge, because of the `push` trigger
 
 ## 3. Protect the main branch
 
-A gate only works if it cannot be skipped. On GitHub, go to **Settings → Rules → Rulesets → New ruleset → New branch ruleset**:
+A gate only works if it cannot be skipped. On GitHub, go to **Settings → Rulesets** (under **Code and automation** in the left menu), then **New ruleset → New branch ruleset**:
 
 1. Name it `Protect main` and set **Enforcement status** to **Active**.
 2. Under **Target branches**, add **Include default branch**.
