@@ -61,7 +61,24 @@ Run the same commands locally, so you know the pipeline will pass:
 uv run ruff check . && uv run ruff format --check . && uv run pytest --cov=app --cov-fail-under=85 && uv run bandit -r app -ll && uv run pip-audit
 ```
 
-Commit, push and open a pull request. Open the **Checks** tab on the pull request and watch the `quality` job run. Merge once it is green.
+If any of them fails, fix it before you go on. Then:
+
+1. Commit the workflow and push your branch:
+
+   ```bash
+   git add .github/workflows/ci.yml
+   git commit -m "Add CI quality gates: lint, format, coverage and security scans"
+   git push -u origin ci/quality-gates
+   ```
+
+   If you changed the coverage threshold or added tests, add those files too.
+
+2. Open a pull request from `ci/quality-gates` to `main` (GitHub shows a prompt after you push, or run `gh pr create`).
+3. Watch the check run. Near the bottom of the pull request's **Conversation** tab, a box lists `CI / quality (pull_request)`. A yellow dot means it is running, which takes a minute or two. For the detail, open the **Checks** tab and click `quality`: each step from `ci.yml` is listed, and you can expand any step to see its output.
+4. If it turns **red**, open the **Checks** tab, find the step with the red cross and expand it to see the error. Fix the problem in your codespace, run the local command above again, then commit and push to the same branch. The check runs again automatically.
+5. When it is **green**, merge the pull request, then run `git switch main && git pull`.
+
+The workflow runs again on `main` after the merge, because of the `push` trigger. You can see every run on the repository's **Actions** tab.
 
 ## 3. Protect the main branch
 
