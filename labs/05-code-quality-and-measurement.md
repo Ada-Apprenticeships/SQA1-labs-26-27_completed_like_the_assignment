@@ -119,9 +119,43 @@ Run the tests, then commit.
 
 ## 5. Your turn
 
-1. Fill in the **Now** column of your table. Run the same commands on your current code (use `app` instead of `../draft/app`), then `uv run pytest --cov=app` for coverage and `rm -rf mutants && uv run mutmut run` for the mutation score.
-2. Under the table, write three or four sentences interpreting it. Which measures improved? Which barely moved? Most importantly: **the draft already had a good complexity score and high coverage, yet it was full of defects. What does that tell you about relying on these measures?**
-3. Save the table and your interpretation in a file called `QUALITY.md`, commit it, and merge your pull request.
+**1. Create `QUALITY.md`.** In the top folder of your repository, create a file called `QUALITY.md`. Give it a heading, such as `# Quality measurements`, and paste in your table with the Draft column filled in.
+
+**2. Measure your current code.** Run the same commands as in section 2, but on `app` instead of `../draft/app`:
+
+```bash
+uv run ruff check app
+uv run ruff format --check app
+uv run radon cc app/bookings.py -s
+uv run radon mi app -s
+```
+
+After section 3, `ruff check` should report `All checks passed!` and `ruff format --check` should report that every file is `already formatted`, so record 0 for both.
+
+Then measure coverage and mutation score:
+
+```bash
+uv run pytest --cov=app
+rm -rf mutants && uv run mutmut run
+```
+
+- **Coverage:** use the percentage on the `TOTAL` line, in the `Cover` column.
+- **Mutation score:** use the counts on mutmut's progress line: killed (🎉) out of the total, for example `16 of 16`.
+- **Open defect issues:** count the open issues on your repository's **Issues** tab.
+
+Fill in the **Now** column.
+
+**3. Interpret it.** Under the table, write three or four sentences. Which measures improved? Which barely moved? Most importantly: **the draft already had a good complexity score and high coverage, yet it was full of defects. What does that tell you about relying on these measures?**
+
+**4. Commit, push and merge.**
+
+```bash
+git add QUALITY.md
+git commit -m "Add before-and-after quality measurements"
+git push -u origin quality/measurement
+```
+
+Open a pull request from `quality/measurement` to `main` (GitHub shows a prompt after you push, or run `gh pr create`). In the description, summarise what you changed in this lab: the Ruff fixes and formatting, and the `places_left` refactoring. Merge it, then run `git switch main && git pull`.
 
 ## Checkpoint
 
