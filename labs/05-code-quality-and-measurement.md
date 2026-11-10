@@ -101,11 +101,19 @@ Then add a property to the `Event` model in `app/models.py`, directly under its 
         return places_remaining(self.capacity, [b.party_size for b in self.bookings])
 ```
 
-and use it in `app/templates/event.html`:
+Then use it in `app/templates/event.html`. Find this line, about line 8:
 
 ```jinja
-Places left: {{ event.places_left }} of {{ event.capacity }}
+    <p class="meta">Places left: {{ event.capacity - event.bookings|length }} of {{ event.capacity }}</p>
 ```
+
+and replace it with:
+
+```jinja
+    <p class="meta">Places left: {{ event.places_left }} of {{ event.capacity }}</p>
+```
+
+Only the calculation changes: the template now asks the model for `places_left` instead of working it out itself.
 
 Run the tests, then commit.
 
