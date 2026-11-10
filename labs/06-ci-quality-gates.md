@@ -99,9 +99,46 @@ git switch main && git pull
 git switch -c demo/blocked-change
 ```
 
-Deliberately break something. In `app/booking_rules.py`, change `MAX_PARTY = 4` to `MAX_PARTY = 5`. Commit, push and open a pull request. The `quality` check fails because your tests catch the change, and with the ruleset active the **Merge** button is blocked.
+Now deliberately reintroduce the overbooking defect from Lab 1, as if someone had made a careless change:
 
-Take a screenshot: this is exactly the evidence the CI/CD criterion asks for. Then fix it by pushing a commit that restores the value, watch the check turn green, and close or merge the pull request.
+1. In `app/booking_rules.py`, find this line in `booking_error()`:
+
+   ```python
+       if party_size > places_remaining(capacity, party_sizes):
+   ```
+
+   and add `+ 1` back, so it reads:
+
+   ```python
+       if party_size > places_remaining(capacity, party_sizes) + 1:
+   ```
+
+2. Run `uv run pytest`. It fails: your tests from Labs 2 and 3 catch the regression. Normally you would stop here, but this time commit it anyway to see what the pipeline does:
+
+   ```bash
+   git add app/booking_rules.py
+   git commit -m "Demo: reintroduce the overbooking defect"
+   git push -u origin demo/blocked-change
+   ```
+
+3. Open a pull request from `demo/blocked-change` to `main`.
+4. Watch the `quality` check. After a minute or two it shows a **red cross**. On the **Checks** tab, expand the **Tests with coverage threshold** step to see which tests failed and why.
+5. Go back to the **Conversation** tab and scroll to the bottom. With the ruleset active, GitHub says merging is blocked because a required status check has failed, and the **Merge** button cannot be used.
+
+**Take a screenshot** showing the failed check and the blocked merge. This is exactly the evidence the CI/CD criterion asks for.
+
+Then undo the damage:
+
+6. Remove the `+ 1` again, run `uv run pytest` to check everything passes, then commit and push to the same branch:
+
+   ```bash
+   git add app/booking_rules.py
+   git commit -m "Remove the reintroduced overbooking defect"
+   git push
+   ```
+
+7. Watch the check run again and turn **green**. The branch now makes no real change, so **close** the pull request without merging, and delete the branch when GitHub offers.
+8. Return to `main`: `git switch main && git pull`
 
 ## 5. Your turn
 
