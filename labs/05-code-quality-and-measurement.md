@@ -70,7 +70,15 @@ uv run ruff check . --fix
 uv run ruff format .
 ```
 
-Review what `--fix` and `format` changed with `git diff` before committing: automated fixes still need checking.
+Review what `--fix` and `format` changed with `git diff` before committing: automated fixes still need checking. Then run the tests, and commit the tools, configuration and clean-up together:
+
+```bash
+uv run pytest
+git add pyproject.toml uv.lock app tests
+git commit -m "Add Ruff and radon; apply lint fixes and formatting"
+```
+
+Most files will be in this commit, because `ruff format` touches nearly all of them. That is expected.
 
 ## 4. Remove duplicated logic (worked example)
 
@@ -92,7 +100,16 @@ def test_places_left_counts_places_not_bookings(client, alice, bob, event):
     assert b"Places left: 1 of 5" in response.data
 ```
 
-Then add a property to the `Event` model in `app/models.py`, directly under its `bookings` relationship:
+Run `uv run pytest tests/test_events.py`. It **fails**: the page shows 4 places left, not 1. Commit the failing test on its own:
+
+```bash
+git add tests/test_events.py
+git commit -m "Add failing test for places left (#N)"
+```
+
+Replace `N` with the number of the issue you logged for this in Lab 1.
+
+Now fix it. Add a property to the `Event` model in `app/models.py`, directly under its `bookings` relationship:
 
 ```python
     @property
@@ -115,7 +132,14 @@ and replace it with:
 
 Only the calculation changes: the template now asks the model for `places_left` instead of working it out itself.
 
-Run the tests, then commit.
+Run `uv run pytest`: every test should now pass. Commit the fix:
+
+```bash
+git add app/models.py app/templates/event.html
+git commit -m "Use the booking rules for places left (fixes #N)"
+```
+
+Then run `git status`: there should be nothing left to commit before you start section 5.
 
 ## 5. Your turn
 
