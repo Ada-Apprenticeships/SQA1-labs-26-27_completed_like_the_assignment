@@ -145,6 +145,8 @@ Then undo the damage:
 1. Make sure every open issue from Lab 1 is either closed by a pull request (`Fixes #n`) or has a comment explaining why it is deferred.
 2. Look at your Git history with `git log --oneline --graph` and check that it tells a clear story: branch per change, tests before fixes, descriptive messages.
 
+Need to catch up, or not sure how? The [Lab 6 catch-up sheet](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/sqa1-lab6-catch-up.html) shows where each Lab 1 defect is fixed, how to close or defer issues properly, and what a clear history looks like.
+
 ## Checkpoint
 
 Every pull request is checked automatically by lint, formatting, tests with a coverage threshold and two security scans, and you have evidence of a pull request being blocked by a failing check.
