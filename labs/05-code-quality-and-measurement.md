@@ -37,7 +37,18 @@ uv run radon cc ../draft/app/bookings.py -s
 uv run radon mi ../draft/app -s
 ```
 
-Record the results in a table like this one, alongside your coverage and mutation figures from Lab 3:
+### Reading the results
+
+Each command gives you one number for the table:
+
+- **`ruff check`** (Ruff lint findings). Ruff lists every problem it finds, such as unused imports or imports out of order. Each one starts with a rule code (for example `I001`), and `[*]` means Ruff can fix it automatically. The list can be long, so the number you need is on the **last line**: `Found N errors`. For a one-line summary per rule instead, add `--statistics`.
+- **`ruff format --check`** (files needing reformatting). This checks layout only (spacing, line breaks, quotes) and changes nothing. Record the number from `N files would be reformatted`.
+- **`radon cc`** (complexity of `book()`). Find the line for `book`, for example `F 19:0 book - A (4)`. `F` means function, `19:0` is where it starts, `A` is the grade, and the number in brackets is its **cyclomatic complexity**: the number of independent paths through the code. Each `if` adds one. Lower is simpler and easier to test. Grade A is 1 to 5, B is 6 to 10, and anything above 10 is worth refactoring. Record the number and grade, for example `4 (A)`.
+- **`radon mi`** (maintainability index of `bookings.py`). Find the line for `bookings.py`, for example `bookings.py - A (68.00)`. The maintainability index runs from 0 to 100, combining size, complexity and comments, and **higher is better**. Record the number in brackets. Ignore the other files for now.
+- **Coverage and mutation score.** These come from Lab 3. For the draft, use the coverage you measured at the start of Lab 3 and your mutation score before you added tests (for example, 6 of 16 mutants killed). You will measure them again for the Now column.
+- **Open defect issues.** Count the open issues on your repository's **Issues** tab. For the draft, count every defect you logged in Lab 1.
+
+Record the results in a table like this one:
 
 | Measure | Draft | Now |
 |---|---|---|
@@ -100,7 +111,7 @@ Run the tests, then commit.
 
 ## 5. Your turn
 
-1. Fill in the **Now** column of your table.
+1. Fill in the **Now** column of your table. Run the same commands on your current code (use `app` instead of `../draft/app`), then `uv run pytest --cov=app` for coverage and `rm -rf mutants && uv run mutmut run` for the mutation score.
 2. Under the table, write three or four sentences interpreting it. Which measures improved? Which barely moved? Most importantly: **the draft already had a good complexity score and high coverage, yet it was full of defects. What does that tell you about relying on these measures?**
 3. Save the table and your interpretation in a file called `QUALITY.md`, commit it, and merge your pull request.
 
