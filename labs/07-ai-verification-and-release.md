@@ -109,6 +109,8 @@ Open a pull request, fill in the template (no issue, so delete the `Fixes #` lin
 
 You have measured AI-generated tests against your own, recorded how you checked them in a pull request, and merged a written release recommendation backed by evidence.
 
+To compare your work with a finished version, including a sample release recommendation and every pull request description, download the [labs exemplar](https://staticwebsitesjr.z33.web.core.windows.net/sqa1/sqa1-labs-exemplar.zip). Think about why each step was done, not just what was done.
+
 ## Apply it to Assignment 1
 
 You are now ready to start Assignment 1 properly. You have already practised the same process on different code; the only difference is the feature and its defects. Read the brief's AI section again: in the assignment, AI use must be disclosed in every pull request and verified, exactly as in this lab.
