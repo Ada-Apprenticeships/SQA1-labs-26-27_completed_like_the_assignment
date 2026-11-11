@@ -43,26 +43,9 @@ This is **verification**: you use AI output on the strength of evidence, not bec
 
 ## 3. Record AI use in pull requests
 
-A pull request template pre-fills the description of every new pull request, so nobody forgets to say whether AI was used and how its output was checked.
+You have been filling in the AI section of your pull request template since Lab 2. This pull request is the one where it matters most, so make it a good model for Assignment 1.
 
-**1. Create the template.** Create `.github/pull_request_template.md`:
-
-```markdown
-## What this changes
-
-Fixes #
-
-## How I tested it
-
-## AI assistance
-
-- [ ] No AI was used for this change
-- [ ] AI was used for:
-
-How I checked the AI output:
-```
-
-**2. Improve the AI's tests.** Edit `tests/test_booking_rules_ai.py`, using your notes from section 2:
+**1. Improve the AI's tests.** Edit `tests/test_booking_rules_ai.py`, using your notes from section 2:
 
 - delete any test that checks behaviour the requirements never asked for, or correct it to match R1 to R7;
 - strengthen weak tests, for example by checking the exact error message instead of `is not None`;
@@ -70,7 +53,7 @@ How I checked the AI output:
 
 Check that the test selection in `pyproject.toml` is back to `tests/test_booking_rules.py`.
 
-**3. Run the checks your pipeline will run.** AI-generated code often does not match a project's style, so let Ruff tidy it before the Lab 6 gate rejects it:
+**2. Run the checks your pipeline will run.** AI-generated code often does not match a project's style, so let Ruff tidy it before the Lab 6 gate rejects it:
 
 ```bash
 uv run ruff check . --fix
@@ -78,23 +61,19 @@ uv run ruff format .
 uv run pytest
 ```
 
-**4. Commit and push**, as two commits:
+**3. Commit and push:**
 
 ```bash
-git add .github/pull_request_template.md
-git commit -m "Add a pull request template that records AI use"
 git add tests/test_booking_rules_ai.py
 git commit -m "Add AI-suggested tests for booking rules, verified and improved"
 git push -u origin test/ai-generated
 ```
 
-**5. Open a pull request** from `test/ai-generated` to `main`. GitHub only uses a template once it is on the default branch, so it will not appear for this pull request: copy the headings from your template into the description yourself. After you merge, every new pull request will start with it.
-
-Fill it in:
+**4. Open a pull request** from `test/ai-generated` to `main`, and fill in the template:
 
 - **What this changes:** one or two sentences. There is no issue for this change, so delete the `Fixes #` line.
 - **How I tested it:** for example, the tests pass and your mutation testing results.
-- **AI assistance:** tick a box by changing `[ ]` to `[x]`, then say honestly what the AI did and how you checked it. For example: "Copilot suggested tests for booking_rules. Mutation testing showed six survivors; I rewrote the boundary tests and kept its test for an empty bookings list."
+- **AI assistance:** tick "AI was used for", then say honestly what the AI did and how you checked it, with evidence. For example: "Copilot suggested tests for booking_rules. Mutation testing showed six survivors; I rewrote the boundary tests and kept its test for an empty bookings list."
 
 Merge once the `quality` check is green.
 
