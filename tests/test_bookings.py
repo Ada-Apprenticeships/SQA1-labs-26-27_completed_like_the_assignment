@@ -42,3 +42,10 @@ def test_bookings_cannot_exceed_capacity(client, alice, bob, event, second_party
     login(client, "carol")
     client.post(f"/events/{event.id}/book", data={"party_size": str(second_party)})
     assert sum(b.party_size for b in Booking.query.all()) == expected_total
+
+
+def test_user_cannot_book_same_event_twice(client, alice, bob, event):
+    login(client, "bob")
+    client.post(f"/events/{event.id}/book", data={"party_size": "1"})
+    client.post(f"/events/{event.id}/book", data={"party_size": "1"})
+    assert Booking.query.count() == 1

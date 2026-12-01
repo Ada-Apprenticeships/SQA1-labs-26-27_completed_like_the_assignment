@@ -34,6 +34,10 @@ def book(event_id):
         flash("Sorry, there are not enough places left.")
         return redirect(url_for("events.view", event_id=event_id))
 
+    if any(b.user_id == g.user.id for b in event.bookings):
+        flash("You already have a booking for this event.")
+        return redirect(url_for("events.view", event_id=event_id))
+
     booking = Booking(event=event, user=g.user, party_size=party_size, note=note)
     db.session.add(booking)
     db.session.commit()
