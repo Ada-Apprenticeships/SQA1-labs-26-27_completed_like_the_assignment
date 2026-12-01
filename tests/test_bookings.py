@@ -1,7 +1,10 @@
 # Tests generated with an AI coding assistant.
+from datetime import timedelta
+
 import pytest
 
-from app.models import Booking
+from app.extensions import db
+from app.models import Booking, Event, utcnow
 from conftest import login, make_user
 
 
@@ -49,3 +52,13 @@ def test_user_cannot_book_same_event_twice(client, alice, bob, event):
     client.post(f"/events/{event.id}/book", data={"party_size": "1"})
     client.post(f"/events/{event.id}/book", data={"party_size": "1"})
     assert Booking.query.count() == 1
+
+
+def test_cannot_book_event_that_has_started(client, alice, bob):
+    past = Event(title="Last Month's Retro", description="Looking back", location="Room 2",
+                 starts_at=utcnow() - timedelta(days=30), capacity=10, organiser=alice)
+    db.session.add(past)
+    db.session.commit()
+    login(client, "bob")
+    client.post(f"/events/{past.id}/book", data={"party_size": "1"})
+    assert Booking.query.count() == 0
