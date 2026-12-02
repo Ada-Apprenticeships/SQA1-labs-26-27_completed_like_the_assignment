@@ -2,15 +2,15 @@
 
 Draft generated with an AI coding assistant.
 """
+
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
 from .auth import login_required
-from .extensions import db
 from .booking_rules import booking_error
+from .extensions import db
 from .models import Booking, Event, utcnow
 
 bp = Blueprint("bookings", __name__)
-
 
 
 @bp.route("/events/<int:event_id>/book", methods=["POST"])
@@ -23,8 +23,7 @@ def book(event_id):
     if party_size is None:
         error = "Please enter a number of places."
     else:
-        error = booking_error(event.capacity,
-                              [b.party_size for b in event.bookings], party_size)
+        error = booking_error(event.capacity, [b.party_size for b in event.bookings], party_size)
     if error:
         flash(error)
         return redirect(url_for("events.view", event_id=event_id))
@@ -48,7 +47,8 @@ def book(event_id):
 def mine():
     q = request.args.get("q", "")
     bookings = db.session.scalars(
-        db.select(Booking).join(Event)
+        db.select(Booking)
+        .join(Event)
         .where(Booking.user_id == g.user.id)
         .where(Event.title.contains(q, autoescape=True))
     ).all()
