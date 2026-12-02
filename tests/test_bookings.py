@@ -2,10 +2,10 @@
 from datetime import timedelta
 
 import pytest
+from conftest import login, make_user
 
 from app.extensions import db
 from app.models import Booking, Event, utcnow
-from conftest import login, make_user
 
 
 def test_book_event(client, alice, event):
@@ -33,10 +33,13 @@ def test_cancel_booking(client, alice, event):
     assert response.status_code == 302
 
 
-@pytest.mark.parametrize("second_party, expected_total", [
-    (1, 5),  # carol books 1: 4 + 1 = 5 fills the event, so allowed
-    (2, 4),  # carol books 2: 4 + 2 = 6 is too many, so rejected; total stays at 4
-])
+@pytest.mark.parametrize(
+    "second_party, expected_total",
+    [
+        (1, 5),  # carol books 1: 4 + 1 = 5 fills the event, so allowed
+        (2, 4),  # carol books 2: 4 + 2 = 6 is too many, so rejected; total stays at 4
+    ],
+)
 def test_bookings_cannot_exceed_capacity(client, alice, bob, event, second_party, expected_total):
     # event fixture has capacity 5: bob takes 4 places, then carol tries to book
     login(client, "bob")
@@ -55,8 +58,14 @@ def test_user_cannot_book_same_event_twice(client, alice, bob, event):
 
 
 def test_cannot_book_event_that_has_started(client, alice, bob):
-    past = Event(title="Last Month's Retro", description="Looking back", location="Room 2",
-                 starts_at=utcnow() - timedelta(days=30), capacity=10, organiser=alice)
+    past = Event(
+        title="Last Month's Retro",
+        description="Looking back",
+        location="Room 2",
+        starts_at=utcnow() - timedelta(days=30),
+        capacity=10,
+        organiser=alice,
+    )
     db.session.add(past)
     db.session.commit()
     login(client, "bob")
