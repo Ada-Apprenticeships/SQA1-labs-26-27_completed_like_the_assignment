@@ -24,3 +24,24 @@ partly reflected missing requirements. The draft had a good complexity grade and
 contained eight defects, including three security flaws, so these measures describe the shape of the
 code, not whether it is correct: they are useful alongside requirements-based tests and review, never
 instead of them.
+
+## Release recommendation
+
+**Can we release bookings on Monday? Yes, with one condition.**
+
+**Evidence.** All nine defects found by inspection and scanning are fixed through pull requests,
+each with a regression test that failed before the fix. That includes SQL injection, cancelling
+other users' bookings, XSS in notes and a vulnerable dependency. Every mutant of the booking rules
+is killed, Bandit and pip-audit are clean, and the CI gate blocks any change that breaks a test,
+drops coverage below 85% or fails a scan, as I showed with a deliberately reintroduced defect.
+
+**Condition.** `SECRET_KEY` must be set in production. The code falls back to a development value,
+which would let anyone forge a session.
+
+**Residual risks.** Capacity and one booking per user are checked in code, not enforced by the
+database, so two simultaneous bookings could both pass and overbook an event. At our traffic this
+is unlikely, so I accept it for now and recommend a database constraint next.
+
+**Limits of the evidence.** My tests send one request at a time, so they say nothing about load or
+simultaneous bookings. I have not tested accessibility, and mutation testing covered only the
+booking rules.
