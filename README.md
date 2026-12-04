@@ -5,10 +5,13 @@ Zara treated the bookings feature from the labs as if it were her Assignment 1 f
 ## 📚 Contents
 
 - **📋 [Marked Exemplar Feedback](./SQA1_Marked_Exemplar_-_Zara.md)**: marks and feedback against the Assignment 1 rubric
-- [`sqa1-labs-zara/`](./sqa1-labs-zara/): her repository, with its full Git history
+- [`sqa1-labs-zara/`](./sqa1-labs-zara/): her project, with its original Git history included in this repository
   - See the evidence summary at the top of its [README](./sqa1-labs-zara/README.md)
   - Quality measures and release recommendation in [`QUALITY.md`](./sqa1-labs-zara/QUALITY.md)
 - [`ISSUES.md`](./ISSUES.md) and [`PULL-REQUESTS.md`](./PULL-REQUESTS.md): her issues and pull request descriptions
+
+The original project history can be viewed with `git log be1afc98951546f4397afe879e118f5b3881f9c8`.
+Files in those earlier commits are at the repository root, before they were placed in `sqa1-labs-zara/`.
 
 ## 🚀 Running in Codespace
 
