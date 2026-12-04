@@ -2,7 +2,7 @@
 
 Pull request descriptions are stored on GitHub, not in the repository, so Zara's are reproduced here. Each uses the pull request template from Lab 1.
 
-## #10 Reject bookings that exceed capacity
+## #1 Reject bookings that exceed capacity
 
 **What this changes:** The capacity check allowed one place too many. It now rejects any booking larger than the places left.
 Fixes #1
@@ -11,7 +11,7 @@ Fixes #1
 
 **AI assistance:** [x] No AI was used for this change
 
-## #11 Allow only one booking per user per event
+## #2 Allow only one booking per user per event
 
 **What this changes:** A user could book the same event more than once (R3). The second booking is now rejected with a message.
 Fixes #3
@@ -20,7 +20,7 @@ Fixes #3
 
 **AI assistance:** [x] No AI was used for this change
 
-## #12 Reject bookings for events that have started
+## #3 Reject bookings for events that have started
 
 **What this changes:** Past events were hidden from the list but could still be booked by URL (R4). The booking route now checks the start time.
 Fixes #4
@@ -29,7 +29,7 @@ Fixes #4
 
 **AI assistance:** [x] No AI was used for this change
 
-## #13 Extract booking rules and strengthen their tests
+## #4 Extract booking rules and strengthen their tests
 
 **What this changes:** Moved the booking rules out of the route into plain functions in `booking_rules.py`, so they can be unit tested and mutated. This also fixes zero, negative and non-numeric party sizes being accepted.
 Fixes #8
@@ -38,7 +38,7 @@ Fixes #8
 
 **AI assistance:** [x] No AI was used for this change
 
-## #14 Fix SQL injection, broken authorisation, XSS and a vulnerable dependency
+## #5 Fix SQL injection, broken authorisation, XSS and a vulnerable dependency
 
 **What this changes:** The bookings filter now uses the ORM instead of building SQL from input. Users can only cancel their own bookings (403 otherwise). Notes are escaped on the event page. Removed the unused urllib3 dependency and upgraded the copy other packages need. Added Bandit and pip-audit.
 Fixes #5, Fixes #6, Fixes #7, Fixes #9
@@ -47,7 +47,7 @@ Fixes #5, Fixes #6, Fixes #7, Fixes #9
 
 **AI assistance:** [x] No AI was used for this change
 
-## #15 Lint, format and measure; one rule for places left
+## #6 Lint, format and measure; one rule for places left
 
 **What this changes:** Added Ruff and radon, applied their fixes and formatting, and made the event page use the same rule as the booking check for places left. Added `QUALITY.md` with before-and-after measurements.
 Fixes #2
@@ -56,7 +56,7 @@ Fixes #2
 
 **AI assistance:** [x] No AI was used for this change
 
-## #16 Add CI quality gates
+## #7 Add CI quality gates
 
 **What this changes:** Every pull request now runs linting, a formatting check, tests with an 85% coverage threshold, Bandit and pip-audit. A ruleset makes the check required before merging.
 
@@ -64,7 +64,7 @@ Fixes #2
 
 **AI assistance:** [x] No AI was used for this change
 
-## #17 Add AI-suggested tests for booking rules, verified and improved
+## #8 Add AI-suggested tests for booking rules, verified and improved
 
 **What this changes:** Adds tests for the booking rules that GitHub Copilot Chat suggested, after reviewing and improving them.
 
@@ -74,7 +74,7 @@ Fixes #2
 
 How I checked the AI output: All 9 suggested tests passed, but mutation testing with only these tests killed 6 of 16 mutants, against 16 of 16 for my own. Most rejections were only checked with `is not None`, so I changed them to check the exact message. I removed a test asserting that places left can be -2, which treated an overbooked event as correct, and a test expecting a TypeError for a text party size, which is not a requirement because the route converts input to a number. I kept its useful idea of testing an empty bookings list, and added the party-of-one boundary that two surviving mutants showed was missing.
 
-## #18 Add release recommendation
+## #9 Add release recommendation
 
 **What this changes:** Adds a release recommendation to `QUALITY.md`.
 
@@ -82,7 +82,7 @@ How I checked the AI output: All 9 suggested tests passed, but mutation testing 
 
 **AI assistance:** [x] No AI was used for this change
 
-## #19 Add an evidence summary to the README
+## #10 Add an evidence summary to the README
 
 **What this changes:** Adds a summary to the top of the README: how I inspected the draft, a defect table with the test that exposes each one, testing and AI use. It links to QUALITY.md for the measures and the release recommendation.
 
