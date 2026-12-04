@@ -113,7 +113,7 @@ To reach the higher bands: look beyond the defects you were expecting. The note 
 
 - **Your gate arrived after all your fixes.** The pipeline was added on the Thursday, so none of your fixes were checked by it. In your assignment, set the gate up first.
 
-- PR #14 fixes four issues in one pull request. One issue per pull request makes each fix easier to review and to trace.
+- PR #5 fixes four issues in one pull request. One issue per pull request makes each fix easier to review and to trace.
 
 ## Zara's video, with marker's notes
 
@@ -143,7 +143,7 @@ To reach the higher bands: look beyond the defects you were expecting. The note 
 | 3:55     | The parametrised capacity test; git log showing test then fix | For every defect I wrote a test first and committed it failing. Here's the capacity test: it books the last place, which should work, then one too many, which shouldn't. Then the fix commit, and it passes.                                                                                                                                                              |                                                              |
 | 4:40     | Terminal: uv run pytest --cov=app                             | Running the suite live: 38 tests, all passing, 90% coverage.                                                                                                                                                                                                                                                                                                               | Could say what the untested 10% is and why it is acceptable. |
 | 5:00     | Terminal: rm -rf mutants, mutmut run, mutmut results          | Coverage only shows code ran. Mutation testing changes the code and checks a test fails. My tests kill all 16 mutants of the booking rules. I had to move the rules out of the route first, because mutmut can't mutate decorated functions.                                                                                                                               | Explains why, not just what.                                 |
-| 5:50     | PR #17; the AI tests before and after                        | I asked Copilot for tests for the booking rules. They all passed, but only killed 6 of 16 mutants. Most checked “is not None” instead of the message. One said places left could be minus two, which treats an overbooked event as correct, so I removed it. One tested a text party size, which isn't a requirement. After I fixed them, they kill 16 of 16 on their own. | Excellent: the critique is measured, not just described.     |
+| 5:50     | PR #8; the AI tests before and after                        | I asked Copilot for tests for the booking rules. They all passed, but only killed 6 of 16 mutants. Most checked "is not None" instead of the message. One said places left could be minus two, which treats an overbooked event as correct, so I removed it. One tested a text party size, which isn't a requirement. After I fixed them, they kill 16 of 16 on their own. | Excellent: the critique is measured, not just described.     |
 
 ### 3. Security Assurance (7:30 to 9:30)
 
