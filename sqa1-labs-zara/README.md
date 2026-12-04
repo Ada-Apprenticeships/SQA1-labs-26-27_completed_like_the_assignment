@@ -15,15 +15,15 @@ Bandit and pip-audit, which found the vulnerable dependency (#9) that inspection
 
 | Issue | Defect | Severity | ISO/IEC 25010 | Status | Test that exposes it |
 |---|---|---|---|---|---|
-| #5 | SQL injection in the bookings filter | Critical | Security | Fixed (PR #14) | `test_bookings_filter_is_not_vulnerable_to_sql_injection` |
-| #7 | Users can cancel other people's bookings (R5) | High | Security | Fixed (PR #14) | `test_user_cannot_cancel_someone_elses_booking` |
-| #6 | Booking notes shown as HTML: XSS (R6) | High | Security | Fixed (PR #14) | `test_booking_note_is_escaped_for_organiser` |
-| #1 | Capacity check allows one extra place (R2) | High | Functional correctness | Fixed (PR #10) | `test_bookings_cannot_exceed_capacity` |
-| #3 | More than one booking per user per event (R3) | Medium | Functional correctness | Fixed (PR #11) | `test_user_cannot_book_same_event_twice` |
-| #4 | Events that have started can be booked (R4) | Medium | Functional correctness | Fixed (PR #12) | `test_cannot_book_event_that_has_started` |
-| #8 | Zero, negative or non-numeric party sizes accepted (R1) | Medium | Reliability | Fixed (PR #13) | `test_zero_places_is_rejected_with_message` |
-| #2 | Places left counts bookings, not places (R7) | Medium | Functional correctness | Fixed (PR #15) | `test_places_left_counts_places_not_bookings` |
-| #9 | Unused urllib3 with known vulnerabilities | Medium | Security | Fixed (PR #14) | pip-audit in CI |
+| #5 | SQL injection in the bookings filter | Critical | Security | Fixed (PR #5) | `test_bookings_filter_is_not_vulnerable_to_sql_injection` |
+| #7 | Users can cancel other people's bookings (R5) | High | Security | Fixed (PR #5) | `test_user_cannot_cancel_someone_elses_booking` |
+| #6 | Booking notes shown as HTML: XSS (R6) | High | Security | Fixed (PR #5) | `test_booking_note_is_escaped_for_organiser` |
+| #1 | Capacity check allows one extra place (R2) | High | Functional correctness | Fixed (PR #1) | `test_bookings_cannot_exceed_capacity` |
+| #3 | More than one booking per user per event (R3) | Medium | Functional correctness | Fixed (PR #2) | `test_user_cannot_book_same_event_twice` |
+| #4 | Events that have started can be booked (R4) | Medium | Functional correctness | Fixed (PR #3) | `test_cannot_book_event_that_has_started` |
+| #8 | Zero, negative or non-numeric party sizes accepted (R1) | Medium | Reliability | Fixed (PR #4) | `test_zero_places_is_rejected_with_message` |
+| #2 | Places left counts bookings, not places (R7) | Medium | Functional correctness | Fixed (PR #6) | `test_places_left_counts_places_not_bookings` |
+| #9 | Unused urllib3 with known vulnerabilities | Medium | Security | Fixed (PR #5) | pip-audit in CI |
 
 I fixed the overbooking defect first because it was the worked example and it set up the
 test-first pattern, then the security defects, which carry the most risk, then the rest.
@@ -37,7 +37,7 @@ booking rules are extracted into plain functions so they can be mutation tested:
 
 ## AI use
 
-I used Copilot Chat to suggest tests for the booking rules (PR #17). They all passed but killed only
+I used Copilot Chat to suggest tests for the booking rules (PR #8). They all passed but killed only
 6 of 16 mutants: most checked `is not None` instead of the message, one locked in an overbooked event
 as correct, and one tested something that is not a requirement. I removed two, strengthened the rest
 and added the missing boundary; the reviewed file kills 16 of 16 on its own.
